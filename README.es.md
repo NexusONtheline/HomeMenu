@@ -21,6 +21,7 @@ No tiene relación con Nintendo ni con el proyecto Ryujinx. HomeMenu no incluye 
 - **Fondos personalizados:** degradados, el arte del juego elegido o tu propia imagen.
 - **Widgets que puedes mover a donde quieras:** usuario, hora, fecha, batería, internet, mando, tiempo total jugado, último juego, una nota y botones de ayuda.
 - **Favoritos y carpetas.** Pulsa **X** sobre un juego para agregarlo.
+- **Animación de juego nuevo:** cuando agregas un juego en Ryujinx, aparece en HomeMenu como un cartucho que entra girando, con una etiqueta "NUEVO" hasta que lo selecciones (se puede apagar en Ajustes).
 - **Hecho para el mando:** funciona con mandos de Xbox, PlayStation y Nintendo, con opción de intercambiar A/B para mandos de Nintendo. También funciona con teclado y ratón.
 - **El botón Home/Guía cierra el juego** y te devuelve al menú.
 - **Portadas y nombres automáticos** a partir del Title ID. Lo lee desde dentro del NSP, así que funciona aunque el archivo no tenga `[TitleID]` en el nombre.
@@ -69,6 +70,8 @@ También puedes hacer clic derecho sobre un juego para ver sus opciones.
 sudo usermod -aG input $USER
 ```
 Luego cierra sesión y vuelve a entrar. Cerrar la ventana de Ryujinx también funciona siempre.
+
+**Ryujinx pide actualizar y luego se cierra (Arch/CachyOS).** Si instalaste Ryujinx desde el AUR (`ryujinx-bin`), su actualizador interno no puede escribir en las carpetas del sistema. Actualízalo con tu gestor de paquetes (`paru -Syu` / `yay -Syu`) cuando el AUR tenga la versión nueva. HomeMenu sigue funcionando aunque Ryujinx se actualice.
 
 **En un mando de Nintendo, el botón A funciona como "Atrás".** Ajustes → Mando → *Botón de aceptar* → *A derecha (Nintendo)*.
 

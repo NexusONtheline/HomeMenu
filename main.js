@@ -346,7 +346,8 @@ async function handle(req) {
   if (p === "/api/launch") {
     const g = (await scanGames()).find(x => x.key === data.key);
     if (!g) return json({ ok: false, error: "nogame" }, 404);
-    return json(startProc([...(settings().fullscreen !== false ? ["--fullscreen"] : []), g.path], g.title));
+    // --hide-updates evita el aviso de actualización al abrir un juego (las versiones que no lo conocen lo ignoran, porque va antes de la ruta)
+    return json(startProc([...(settings().fullscreen !== false ? ["--fullscreen"] : []), "--hide-updates", g.path], g.title));
   }
   if (p === "/api/ryujinx") return json(startProc([], "Ryujinx"));
   if (p === "/api/stop") { stopGame(); return json({ ok: true }); }

@@ -44,7 +44,55 @@ body.light .glass { border-color: rgba(255,255,255,.7); }
 .tile > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .tile .ph { width: 100%; height: 100%; border-radius: inherit; display: grid; place-items: center;
   text-align: center; padding: 8%; font-weight: 800; color: #fff; font-size: calc(2.8vh * var(--fs)); }
-.tile .fav { position: absolute; top: .8vh; right: .8vh; width: 4vh; height: 4vh; border-radius: 50%;
+.tile .newb { position: absolute; top: .8vh; left: .8vh; z-index: 2; padding: .5vh 1vh; border-radius: 1vh; background: var(--accent);
+  color: #111; font-weight: 900; font-size: calc(1.8vh * var(--fs)); letter-spacing: .05em; box-shadow: 0 .4vh 1.2vh rgba(0,0,0,.35);
+  animation: newb 1.2s ease-in-out infinite alternate; }
+@keyframes newb { from { transform: scale(1); } to { transform: scale(1.08); } }
+/* ---------- Animación de juego nuevo (cartucho) ---------- */
+#newgame { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; perspective: 1700px; pointer-events: none; }
+#newgame .ngbg { position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(circle at 50% 48%, rgba(24,24,40,.78) 0%, rgba(0,0,0,.93) 70%); }
+#newgame .ngglow { position: absolute; width: 70vh; height: 70vh; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 65%); }
+#newgame .ngtop { position: absolute; top: 8vh; left: 0; right: 0; text-align: center; color: #fff; opacity: 0;
+  font-size: 7vh; font-weight: 900; letter-spacing: .06em; text-shadow: 0 0 3vh var(--accent), 0 .5vh 2vh rgba(0,0,0,.5); }
+#newgame .ngsub { position: absolute; bottom: 9vh; left: 0; right: 0; text-align: center; color: #fff; opacity: 0;
+  font-size: 4.4vh; font-weight: 800; padding: 0 8vw; text-shadow: 0 .4vh 2vh rgba(0,0,0,.6); }
+#newgame .ngsub small { display: block; font-size: 2.6vh; opacity: .7; margin-top: 1vh; font-weight: 700; }
+.gcard { position: relative; width: 38vh; height: 48vh; transform-style: preserve-3d; }
+.gslab { position: absolute; inset: 0; border-radius: 3.6vh; background: #17181b; }
+.gface { position: absolute; inset: 0; border-radius: 3.6vh; overflow: hidden; }
+.gback { visibility: hidden; }
+.gfront { transform: translateZ(1vh); background: linear-gradient(170deg, #3a3c42 0%, #2a2c31 45%, #212226 100%);
+  box-shadow: inset 0 0 0 .35vh rgba(255,255,255,.06), inset 0 .6vh 1.2vh rgba(255,255,255,.07), inset 0 -1.4vh 2.4vh rgba(0,0,0,.35); }
+.gnotch { position: absolute; top: 0; left: 50%; width: 12vh; height: 1.4vh; transform: translateX(-50%);
+  background: #18191c; border-radius: 0 0 .8vh .8vh; box-shadow: inset 0 -.2vh .3vh rgba(255,255,255,.06); }
+.glabel { position: absolute; left: 3vh; right: 3vh; top: 3.2vh; bottom: 8.2vh; border-radius: 1.3vh; overflow: hidden;
+  display: flex; flex-direction: column; background: #f4f4f2; box-shadow: 0 .25vh .6vh rgba(0,0,0,.45); }
+.glabel .band { height: 6.4vh; flex: none; display: flex; align-items: center; justify-content: center; gap: 1vh;
+  background: linear-gradient(100deg, #29e7ff, #7a5cff 55%, #ff6ad5); color: #fff; font-weight: 900; letter-spacing: .2em; font-size: 2vh; }
+.glabel .band svg { width: 4vh; height: 4vh; }
+.glabel .art { flex: 1; background: #222 center/cover; }
+.glabel .code { height: 5vh; flex: none; display: flex; align-items: center; justify-content: center; background: #f4f4f2;
+  color: #1c1c1f; font: 700 2.1vh "Cascadia Mono", "DejaVu Sans Mono", monospace; letter-spacing: .1em; }
+.gtri { position: absolute; left: 50%; bottom: 3.2vh; transform: translateX(-50%); width: 0; height: 0;
+  border-left: 1.7vh solid transparent; border-right: 1.7vh solid transparent; border-top: 1.6vh solid #16171a;
+  filter: drop-shadow(0 .15vh 0 rgba(255,255,255,.08)); }
+.gteeth { position: absolute; left: 3vh; right: 3vh; bottom: 0; height: 1.2vh;
+  background: repeating-linear-gradient(90deg, #1a1b1e 0 2.4vh, transparent 2.4vh 4.2vh); }
+.gback { transform: rotateY(180deg) translateZ(1vh); background: linear-gradient(170deg, #34363b, #222327);
+  box-shadow: inset 0 0 0 .35vh rgba(255,255,255,.05); }
+.gback .emb { position: absolute; top: 4.4vh; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.13); font-weight: 900;
+  letter-spacing: .4em; font-size: 2.8vh; text-shadow: 0 -.15vh 0 rgba(0,0,0,.5); }
+.gback .emb2 { top: 9vh; font: 600 1.9vh "Cascadia Mono", monospace; letter-spacing: .2em; }
+.gback .pins { position: absolute; left: 3.8vh; right: 3.8vh; bottom: 3vh; height: 22vh; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5vh; }
+.gback .pins i { display: block; border-radius: .9vh; overflow: hidden; position: relative;
+  background: linear-gradient(180deg, #4fd08a 0 26%, #c9a24a 26% 100%); box-shadow: inset 0 0 0 .3vh rgba(0,0,0,.25); }
+.gback .pins i::after { content: ""; position: absolute; left: 35%; right: 35%; top: 30%; bottom: 8%; background: #a17d2c; border-radius: .4vh; }
+.gsheen { position: absolute; inset: -40%; pointer-events: none; transform: translateX(-70%) rotate(8deg);
+  background: linear-gradient(100deg, transparent 42%, rgba(255,255,255,.75) 50%, transparent 58%); mix-blend-mode: overlay; }
+.spark { position: absolute; left: 50%; top: 50%; width: 1.4vh; height: 1.4vh; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 1.5vh var(--accent), 0 0 .5vh #fff; opacity: 0; } top: .8vh; right: .8vh; width: 4vh; height: 4vh; border-radius: 50%;
   background: rgba(0,0,0,.55); display: grid; place-items: center; color: #ffd84a; font-size: 2.4vh; }
 .ico svg { width: 100%; height: 100%; }
 .pop { animation: pop .45s cubic-bezier(.2,.9,.3,1.25) both; }
@@ -287,6 +335,7 @@ const EN = {
   "Abre Ryujinx una vez": "Open Ryujinx once", "No encontré su configuración. Ábrelo, agrega tus juegos y vuelve aquí.": "Its settings weren't found. Open it, add your games and come back.",
   "Aún no hay juegos": "No games yet", "Agrega una carpeta de juegos en Ajustes o en Ryujinx.": "Add a games folder in Settings or in Ryujinx.",
   "⚙ Abrir ajustes": "⚙ Open settings", "Carpeta agregada": "Folder added",
+  "NUEVO": "NEW", "¡JUEGO NUEVO!": "NEW GAME!", "+{0} más": "+{0} more", "Animación de juego nuevo": "New game animation",
 };
 let LANG = "es";
 function t(k, ...a) { let r = LANG === "en" && EN[k] !== undefined ? EN[k] : k; a.forEach((v, i) => r = r.replace("{" + i + "}", v)); return r; }
@@ -425,7 +474,8 @@ function tileHTML(g, kind = "icon") {
   const ph = `<div class="ph" style="background:${colorOf(g.title)}">${esc(g.title)}</div>`;
   const src = g.id ? (kind === "banner" ? "/banner/" : "/icon/") + g.id : "";
   return (src ? `<img src="${src}" alt="" onerror="this.outerHTML=this.parentNode.dataset.ph">` : ph) +
-    (isFav(g) ? `<div class="fav">★</div>` : "");
+    (isFav(g) ? `<div class="fav">★</div>` : "") +
+    (cfg.unseen && cfg.unseen.includes(g.key) ? `<div class="newb">${t("NUEVO")}</div>` : "");
 }
 function makeTile(g, cls = "", kind = "icon") {
   const d = document.createElement("div");
@@ -631,6 +681,10 @@ function activeRoot() {
   return $("home");
 }
 function setFocus(el, silent) {
+  if (el && el.dataset && el.dataset.game && cfg.unseen && cfg.unseen.includes(el.dataset.game)) {
+    cfg.unseen = cfg.unseen.filter(k => k !== el.dataset.game); save();
+    setTimeout(() => { const b = el.querySelector(".newb"); if (b) b.remove(); }, 1200);
+  }
   if (!el) return;
   if (focusEl) focusEl.classList.remove("focus");
   focusEl = el; el.classList.add("focus");
@@ -848,6 +902,7 @@ function srows() {
     ...(ENV.ryuGameDirs || []).map((d, i) => ({ k: "rd" + i, two: 1, t: d, v: t("Carpeta de Ryujinx"), info: 1 })),
     ...st.extraDirs.map((d, i) => ({ k: "xd" + i, two: 1, t: d, v: t("Quitar"), btn: async () => { st.extraDirs.splice(i, 1); await saveNow(); await loadGames(); } })),
     { k: "adddir", t: "+ Agregar carpeta de juegos…", btn: async () => { const p = await pick("gamedir"); if (p && !st.extraDirs.includes(p)) { st.extraDirs.push(p); await saveNow(); await loadGames(); toast(t("Carpeta agregada")); } } },
+    { k: "newanim", t: "Animación de juego nuevo", tog: () => { cfg.newAnim = cfg.newAnim === false; }, on: cfg.newAnim !== false },
     { k: "sort", t: "Orden de los juegos", v: t(cfg.sort === "az" ? "A‑Z" : "Recientes"), cycle: () => { cfg.sort = cfg.sort === "az" ? "recent" : "az"; } },
     { h: "MANDO" },
     { k: "swap", t: "Botón de aceptar", v: t(cfg.swapAB ? "A derecha (Nintendo)" : "A abajo (Xbox)"), cycle: () => { cfg.swapAB = !cfg.swapAB; } },
@@ -1021,6 +1076,7 @@ addEventListener("pointerup", () => { if (drag) { drag = null; save(); } });
 
 /* ================= Entrada: teclado, ratón y mando ================= */
 function input(k) {
+  if (ngBusy) { if (k === "A" || k === "B") ngSkipped = true; return; }
   document.body.classList.remove("mouse");
   if (moveMode) {
     const s = 1;
@@ -1103,11 +1159,126 @@ async function poll() {
   } catch (e) {}
 }
 
+/* ================= Juego nuevo: cartucho animado ================= */
+const LOGO_MINI = `<svg viewBox="0 0 512 512"><defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29e7ff"/><stop offset=".55" stop-color="#7a5cff"/><stop offset="1" stop-color="#ff6ad5"/></linearGradient></defs><rect x="16" y="16" width="480" height="480" rx="112" fill="url(#lgm)"/><g fill="#fff"><rect x="104" y="128" width="136" height="136" rx="30"/><rect x="272" y="128" width="136" height="136" rx="30" fill-opacity=".7"/><rect x="104" y="296" width="136" height="88" rx="30" fill-opacity=".7"/><rect x="272" y="296" width="136" height="88" rx="30" fill-opacity=".7"/></g></svg>`;
+let ngQueue = [], ngBusy = false, ngSkipped = false;
+const nap = ms => new Promise(r => setTimeout(r, ms));
+function checkNewGames() {
+  const keys = games.map(g => g.key);
+  if (!Array.isArray(cfg.known)) { cfg.known = keys; save(); return; }        // primera vez: no animar todo
+  const fresh = games.filter(g => !cfg.known.includes(g.key));
+  if (!fresh.length) return;
+  cfg.known = [...new Set([...cfg.known, ...keys])];
+  cfg.unseen = [...new Set([...(cfg.unseen || []), ...fresh.map(g => g.key)])];
+  save(); renderHome();
+  if (cfg.newAnim !== false) playNewGames(fresh);
+}
+async function playNewGames(list) {
+  ngQueue.push(...list);
+  if (ngBusy) return;
+  ngBusy = true;
+  while (ngQueue.length) { const g = ngQueue.shift(); ngSkipped = false; await ngAnim(g, ngQueue.length); }
+  ngBusy = false;
+}
+function ngJingle() {
+  if ((window.ANIM_SLOW || 1) > 1) return;
+  tone([784, 988, 1175, 1568], .28, "sine", .13, .085);
+  setTimeout(() => tone([1568, 2093], .5, "triangle", .05, .06), 380);
+}
+async function ngAnim(g, remaining) {
+  const SL = window.ANIM_SLOW || 1;
+  const box = document.createElement("div"); box.id = "newgame";
+  const art = g.id ? `url('/icon/${g.id}')` : "none";
+  box.innerHTML = `<div class="ngbg"></div><div class="ngglow"></div><div class="ngtop">${t("¡JUEGO NUEVO!")}</div>
+    <div class="gcard">${[-.7, -.25, .25, .7].map(z => `<div class="gslab" style="transform:translateZ(${z}vh)"></div>`).join("")}
+      <div class="gface gfront"><div class="gnotch"></div>
+        <div class="glabel"><div class="band">${LOGO_MINI}HOMEMENU</div>
+          <div class="art" style="background-image:${art};${g.id ? "" : "background:" + colorOf(g.title)}"></div>
+          <div class="code">HM-H-${(g.id || "00000").slice(-9, -4) || "NEW00"}-${LANG === "en" ? "USA" : "LAT"}</div></div>
+        <div class="gtri"></div><div class="gteeth"></div><div class="gsheen"></div></div>
+      <div class="gface gback"><div class="emb">HOMEMENU</div><div class="emb emb2">HM-CARD-01</div><div class="pins">${"<i></i>".repeat(5)}</div></div></div>
+    <div class="ngsub">${esc(g.title)}${remaining ? `<small>${t("+{0} más", remaining)}</small>` : ""}</div>`;
+  document.body.appendChild(box);
+  const q = s => box.querySelector(s), card = q(".gcard");
+  const fade = (el, to, ms, delay = 0) => el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: to }], { duration: ms * SL, delay: delay * SL, fill: "forwards", easing: "ease-out" });
+  const all = [];
+  const run = (el, kf, o) => { o = Object.assign({ fill: "forwards" }, o); o.duration *= SL; if (o.delay) o.delay *= SL; const a = el.animate(kf, o); all.push(a); return a; };
+  const wait = async ms => { const end = Date.now() + ms * SL; while (Date.now() < end && !ngSkipped) await nap(30); };
+  if (g.id) await new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = "/icon/" + g.id; setTimeout(r, 1500); });
+  // Mostrar frente o reverso según hacia dónde mira el cartucho (no depende de backface-visibility)
+  const front = q(".gfront"), back = q(".gback");
+  let faceLoop = true;
+  const faceTick = () => {
+    if (!faceLoop) return;
+    const m = new DOMMatrixReadOnly(getComputedStyle(card).transform);
+    const showBack = m.m33 < 0;            // la normal del cartucho apunta hacia atrás
+    front.style.visibility = showBack ? "hidden" : "visible";
+    back.style.visibility = showBack ? "visible" : "hidden";
+    requestAnimationFrame(faceTick);
+  };
+  faceTick();
+
+  all.push(fade(q(".ngbg"), 1, 350));
+  // 1) entra girando
+  run(card, [
+    { transform: "translate3d(0, 75vh, -600px) rotateY(-720deg) rotateX(25deg) scale(.35)", opacity: 0 },
+    { opacity: 1, offset: .1 },
+    { transform: "translate3d(0, 8vh, -200px) rotateY(-300deg) rotateX(12deg) scale(.75)", offset: .42 },
+    { transform: "translate3d(0, -3vh, 0) rotateY(-20deg) rotateX(-6deg) scale(1.06)", offset: .84 },
+    { transform: "translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) scale(1)", opacity: 1 }],
+    { duration: 2400, easing: "cubic-bezier(.3,.55,.35,1)" });
+  await wait(1750);
+  // 2) "¡JUEGO NUEVO!", brillo, chispas y sonido
+  if (!ngSkipped) {
+    ngJingle();
+    run(q(".ngtop"), [{ opacity: 0, transform: "translateY(3vh) scale(.8)" }, { opacity: 1, transform: "translateY(0) scale(1.08)", offset: .6 }, { opacity: 1, transform: "scale(1)" }], { duration: 650, easing: "ease-out" });
+    run(q(".ngglow"), [{ opacity: 0, transform: "scale(.5)" }, { opacity: .55, transform: "scale(1)" }], { duration: 900, easing: "ease-out" });
+    for (let i = 0; i < 18; i++) {
+      const sp = document.createElement("div"); sp.className = "spark"; box.appendChild(sp);
+      const ang = i / 18 * Math.PI * 2 + Math.random() * .3, dist = 26 + Math.random() * 16;
+      run(sp, [{ opacity: 0, transform: "translate(-50%,-50%) scale(.3)" }, { opacity: 1, offset: .2 },
+        { opacity: 0, transform: `translate(calc(-50% + ${Math.cos(ang) * dist}vh), calc(-50% + ${Math.sin(ang) * dist}vh)) scale(${.6 + Math.random()})` }],
+        { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)" });
+    }
+    run(q(".ngsub"), [{ opacity: 0, transform: "translateY(2vh)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 250, easing: "ease-out" });
+  }
+  await wait(450);
+  // 3) flota y lo recorre un brillo
+  if (!ngSkipped) {
+    run(card, [{ transform: "rotateY(0) rotateX(0) translateY(0)" }, { transform: "rotateY(16deg) rotateX(-5deg) translateY(-1.5vh)" },
+      { transform: "rotateY(-12deg) rotateX(4deg) translateY(-.5vh)" }, { transform: "rotateY(0) rotateX(0) translateY(0)" }],
+      { duration: 2000, easing: "ease-in-out" });
+    run(q(".gsheen"), [{ transform: "translateX(-70%) rotate(8deg)" }, { transform: "translateX(70%) rotate(8deg)" }], { duration: 1100, delay: 300, easing: "ease-in-out" });
+  }
+  await wait(2000);
+  // 4) vuela a su lugar en la fila
+  const tile = $("home").querySelector(`.tile[data-game="${CSS.escape(g.key)}"]`);
+  const cr = card.getBoundingClientRect();
+  let tx = 0, ty = innerHeight * .2, sc = .3;
+  if (tile && !ngSkipped) {
+    tile.scrollIntoView && ensureVisible(tile);
+    await nap(60 * SL);
+    const tr = tile.getBoundingClientRect();
+    tx = tr.left + tr.width / 2 - (cr.left + cr.width / 2); ty = tr.top + tr.height / 2 - (cr.top + cr.height / 2);
+    sc = Math.min(tr.width / cr.width, tr.height / cr.height);
+  }
+  const d = ngSkipped ? 250 : 750;
+  run(card, [{ transform: "none", opacity: 1 }, { transform: `translate(${tx}px, ${ty}px) rotateY(360deg) scale(${sc})`, opacity: .2 }], { duration: d, easing: "cubic-bezier(.5,0,.3,1)" });
+  for (const sel of [".ngtop", ".ngsub", ".ngglow"]) fade(q(sel), 0, d * .6);
+  fade(q(".ngbg"), 0, d, d * .3);
+  await nap((d + d * .3) * SL);
+  if (tile) tile.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 500 * SL, easing: "ease-out" });
+  faceLoop = false;
+  all.forEach(a => a.cancel && a.finished.catch(() => {}));
+  box.remove();
+}
+
 /* ================= Arranque ================= */
 async function loadGames() {
   games = await api("/api/games");
   if (!$("grid").classList.contains("hidden")) renderGrid();
   renderHome();
+  checkNewGames();
 }
 async function init() {
   const c = await api("/api/config");
@@ -1125,6 +1296,8 @@ async function init() {
   applyTheme();
   games = await api("/api/games");
   renderHome();
+  checkNewGames();
+  if (qp.has("nuevo")) setTimeout(() => playNewGames(games.slice(0, +qp.get("nuevo") || 1)), 900);
   setInterval(updateWidgets, 1000);
   setInterval(poll, 1500); poll();
   addEventListener("resize", () => updateHomeInfo());
@@ -1138,7 +1311,7 @@ const DEMO = new URLSearchParams(location.search).has("demo");
 if (DEMO) {
   const realApi = api;
   api = async (path, body) => {
-    if (path === "/api/env") return { version: "1.1.0", ryuBin: "/usr/bin/Ryujinx", ryuDir: "~/.config/Ryujinx", ryuConfig: true,
+    if (path === "/api/env") return { version: "1.0.0", ryuBin: "/usr/bin/Ryujinx", ryuDir: "~/.config/Ryujinx", ryuConfig: true,
       ryuGameDirs: ["~/Games/Switch"], padAccess: true, autostart: false };
     if (path === "/api/config" && body) return { ok: true };            // no guardar nada durante la demo
     if (path === "/api/launch") return { ok: true };
@@ -1255,6 +1428,8 @@ async function runScene(sc) {
     for (let i = 0; i < 20; i++) { moveBy(1.2, .4); await sleep(50); } await sleep(900);
   }
   else if (sc === "grid") { await setTheme("Sakura"); await sleep(700); input("Y"); await sleep(1300); await press("R", 2, 600); await press("RB", 3, 1000); }
+  else if (sc === "nuevo") { window.ANIM_SLOW = +(new URLSearchParams(location.search).get("slow") || 1); await setTheme(new URLSearchParams(location.search).get("t") || "Clásico oscuro"); await sleep(900);
+    await playNewGames([games.find(g => g.title.includes("Tomodachi")) || games[1] || games[0]]); await sleep(1500); }
   else if (sc === "folders") { await setTheme("Clásico oscuro"); await sleep(700); input("X"); await sleep(1200); await press("D", 1, 900); input("A"); await sleep(1500); }
   await sleep(700); await realQuit();
 }

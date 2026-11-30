@@ -21,6 +21,7 @@ Not affiliated with Nintendo or the Ryujinx project. HomeMenu doesn't include or
 - **Custom backgrounds:** gradients, the selected game's art, or your own image.
 - **Widgets you can move anywhere:** user, clock, date, battery, internet, controller, total play time, last played, a note and button hints.
 - **Favorites and folders.** Press **X** on a game to add it to either.
+- **New game animation:** when you add a game in Ryujinx, it shows up in HomeMenu as a game card that spins in, with a "NEW" tag until you select it (can be turned off in Settings).
 - **Controller-first:** works with Xbox, PlayStation and Nintendo controllers, and you can swap A/B for Nintendo layouts. Keyboard and mouse work too.
 - **Home/Guide button closes the game** and brings you back to the menu.
 - **Game art and names** come automatically from the Title ID. It reads the ID from inside the NSP, so it works even if the file has no `[TitleID]` in its name.
@@ -69,6 +70,8 @@ Right-clicking a game also opens its options.
 sudo usermod -aG input $USER
 ```
 Then log out and back in. Closing the Ryujinx window always works too.
+
+**Ryujinx asks to update and then closes (Arch/CachyOS).** If you installed Ryujinx from the AUR (`ryujinx-bin`), its built-in updater can't write to system folders. Update it with your package manager instead (`paru -Syu` / `yay -Syu`) once the AUR has the new version. HomeMenu keeps working across Ryujinx updates.
 
 **A Nintendo controller's A button acts as "Back".** Settings → Controller → *Confirm button* → *Right (Nintendo)*.
 
