@@ -1,5 +1,7 @@
 # HomeMenu
 
+🇪🇸 [Leer en español](README.es.md)
+
 A console-style home menu for **Ryujinx** on Linux. Pick a game with your controller and it launches fullscreen. When you close the game, you're back in the menu.
 
 Not affiliated with Nintendo or the Ryujinx project. HomeMenu doesn't include or download any games, keys or firmware. It only shows the games you already added to Ryujinx.
